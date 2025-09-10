@@ -1,14 +1,25 @@
-function loadJoke() {
+const button = document.getElementById("newJokeBtn");
+const setupEl= document.getElementById("setups");
+const punchEl = document.getElementById("punchlines");
+const cardEl = document.getElementById("card");
+const loading = document.getElementById("loading");
+button.addEventListener("click", loadJoke);
+
+async function loadJoke() {
   cardEl.classList.add('hidden');
 
   try {
-    const response = fetch('https://official-joke-api.appspot.com/random_joke');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    loading.innerHTML = "Loading...";
+    const response = await fetch('https://v2.jokeapi.dev/joke/Any?type=twopart');
+    if (!response.ok){
+      throw new Error(`HTTP ${response.status}`);
+    }
 
-    const data = response.json();
+    const data = await response.json();
+    loading.innerHTML = "Done!";
 
-    setupEl.textContent   = data;
-    punchEl.textContent   = data;
+    setupEl.innerHTML = data.setup;
+    punchEl.innerHTML = data.delivery;
     cardEl.classList.remove('hidden');
 
   } catch (err) {
@@ -17,4 +28,4 @@ function loadJoke() {
   }
 }
 
-btn.addEventListener('submit', loadJoke());
+// btn.addEventListener('submit', loadJoke());
